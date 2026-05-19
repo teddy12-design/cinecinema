@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Seats - CineSeat</title>
+  <link rel="stylesheet" href="css/booking.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Inline seat styles as fallback — guarantees seats are always visible -->
+  <style>
+    #seatContainer {
+      display: grid !important;
+      grid-template-columns: repeat(8, 52px) !important;
+      gap: 12px !important;
+      justify-content: center !important;
+      margin: 0 auto !important;
+    }
+    #seatContainer .seat {
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      transition: all 0.2s !important;
+      user-select: none !important;
+    }
+    #seatContainer .seat.available {
+      background: #e67e00 !important;
+      border: 2px solid #ff9500 !important;
+      color: #fff !important;
+      box-shadow: 0 2px 8px rgba(230,126,0,0.4) !important;
+    }
+    #seatContainer .seat.available:hover {
+      background: #ff9500 !important;
+      transform: scale(1.12) !important;
+    }
+    #seatContainer .seat.selected {
+      background: #ff3d3d !important;
+      border: 2px solid #ff6b6b !important;
+      color: #fff !important;
+      box-shadow: 0 2px 10px rgba(255,61,61,0.5) !important;
+      transform: scale(1.08) !important;
+    }
+    #seatContainer .seat.occupied {
+      background: #2a2a2a !important;
+      border: 2px solid #444 !important;
+      color: #555 !important;
+      cursor: not-allowed !important;
+      opacity: 0.5 !important;
+    }
+    @media (max-width: 600px) {
+      #seatContainer {
+        grid-template-columns: repeat(6, 44px) !important;
+        gap: 8px !important;
+      }
+      #seatContainer .seat {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo"><a href="/home">CineSeat</a></h1>
+    <button onclick="window.location.href='/home'" class="btn-back">← Back to Movies</button>
+  </header>
+
+  <div class="booking-wrapper">
+    <!-- Left: Movie Info + Seats -->
+    <div class="booking-left">
+
+      <!-- Movie Info -->
+      <div class="movie-info-bar" id="movieInfoBar">
+        <div style="color:#888;padding:20px">Loading movie...</div>
+      </div>
+
+      <!-- Show Time Picker -->
+      <div class="show-picker">
+        <h3>Select Show</h3>
+        <div class="date-row" id="dateRow"></div>
+        <div class="time-row" id="timeRow"></div>
+      </div>
+
+      <!-- Screen -->
+      <div class="screen-wrap">
+        <div class="screen">SCREEN</div>
+      </div>
+
+      <!-- Seat Legend -->
+      <div class="seat-legend">
+        <div>
+          <span style="display:inline-block;width:22px;height:22px;background:#e67e00;border-radius:5px;border:2px solid #ff9500;"></span>
+          <small>Available</small>
+        </div>
+        <div>
+          <span style="display:inline-block;width:22px;height:22px;background:#ff3d3d;border-radius:5px;border:2px solid #ff6b6b;"></span>
+          <small>Selected</small>
+        </div>
+        <div>
+          <span style="display:inline-block;width:22px;height:22px;background:#2a2a2a;border-radius:5px;border:2px solid #444;opacity:0.5;"></span>
+          <small>Occupied</small>
+        </div>
+      </div>
+
+      <!-- Seat Area -->
+      <div class="seat-area">
+        <div id="seatContainer"></div>
+      </div>
+
+    </div>
+
+    <!-- Right: Summary + Payment -->
+    <div class="booking-right">
+      <div class="summary-card">
+        <h3>Booking Summary</h3>
+
+        <div class="summary-row">
+          <span>Movie</span>
+          <span id="sumMovie">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Date</span>
+          <span id="sumDate">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Time</span>
+          <span id="sumTime">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Seats</span>
+          <span id="sumSeats">None</span>
+        </div>
+        <div class="summary-row">
+          <span>Tickets</span>
+          <span id="sumCount">0</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="sumTotal">ETB 0</span>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="payment-methods">
+          <h4>Payment Method</h4>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="chapa" checked>
+            <div class="pay-card">
+              <span>💳 Chapa</span>
+            </div>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="telebirr">
+            <div class="pay-card">
+              <span>📱 Telebirr</span>
+            </div>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="cbe">
+            <div class="pay-card">
+              <span>🏦 CBE Birr</span>
+            </div>
+          </label>
+        </div>
+
+        <button id="confirmBtn" class="btn-confirm">Confirm &amp; Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <div class="success-icon">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p id="successMsg">Your seats have been reserved.</p>
+      <button onclick="window.location.href='/home'" class="btn-primary">Back to Home</button>
+    </div>
+  </div>
+
+  <script src="js/booking.js?v=5"></script>
+</body>
+</html>

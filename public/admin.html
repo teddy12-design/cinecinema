@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - CineSeat</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>CineSeat</h2>
+      <span>Admin Panel</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('movies')">
+        <span class="icon">🎬</span> Movies
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('bookings')">
+        <span class="icon">🎟️</span> Bookings
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('users')">
+        <span class="icon">👥</span> Users
+      </a>
+    </nav>
+
+    <button onclick="logout()" class="btn-logout">Logout</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="admin-info">
+        <span id="adminName">Admin</span>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-info">
+            <h3 id="totalMovies">0</h3>
+            <p>Total Movies</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎟️</div>
+          <div class="stat-info">
+            <h3 id="totalBookings">0</h3>
+            <p>Total Bookings</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3 id="totalUsers">0</h3>
+            <p>Total Users</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <h3 id="totalRevenue">ETB 0</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-section">
+        <h2>Recent Bookings</h2>
+        <div class="table-wrap">
+          <table id="recentBookingsTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Movie</th>
+                <th>Seats</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="moviesSection" class="section">
+      <div class="section-header">
+        <h2>Manage Movies</h2>
+        <button class="btn-add" onclick="openMovieForm()">+ Add Movie</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Poster</th>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Status</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="moviesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section id="bookingsSection" class="section">
+      <div class="section-header">
+        <h2>All Bookings</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Movie</th>
+              <th>Seats</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Users Section -->
+    <section id="usersSection" class="section">
+      <div class="section-header">
+        <h2>All Users</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Movie Form Modal -->
+  <div class="modal" id="movieFormModal">
+    <div class="modal-content form-modal">
+      <button class="close-btn" onclick="closeMovieForm()">&times;</button>
+      <h2 id="formTitle">Add Movie</h2>
+
+      <form id="movieForm" class="movie-form">
+        <input type="hidden" id="movieId">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Title *</label>
+            <input type="text" id="fTitle" required placeholder="Movie title">
+          </div>
+
+          <div class="form-group">
+            <label>Director *</label>
+            <input type="text" id="fDirector" required placeholder="Director name">
+          </div>
+
+          <div class="form-group">
+            <label>Duration *</label>
+            <input type="text" id="fDuration" required placeholder="e.g. 2h 30m">
+          </div>
+
+          <div class="form-group">
+            <label>Release Date *</label>
+            <input type="date" id="fReleaseDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>Language</label>
+            <input type="text" id="fLanguage" placeholder="English" value="English">
+          </div>
+
+          <div class="form-group">
+            <label>Rating (0-10)</label>
+            <input type="number" id="fRating" min="0" max="10" step="0.1" placeholder="8.5">
+          </div>
+
+          <div class="form-group">
+            <label>Ticket Price (ETB) *</label>
+            <input type="number" id="fPrice" required placeholder="150">
+          </div>
+
+          <div class="form-group">
+            <label>Status *</label>
+            <select id="fStatus">
+              <option value="now-showing">Now Showing</option>
+              <option value="coming-soon">Coming Soon</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Genre * (comma separated)</label>
+            <input type="text" id="fGenre" required placeholder="Action, Sci-Fi, Thriller">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Cast (comma separated)</label>
+            <input type="text" id="fCast" placeholder="Actor 1, Actor 2, Actor 3">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Poster Image URL *</label>
+            <input type="url" id="fImage" required placeholder="https://...">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Storyline *</label>
+            <textarea id="fStoryline" required rows="4" placeholder="Write the movie storyline..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" onclick="closeMovieForm()" class="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-save">Save Movie</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content confirm-modal">
+      <h2>Delete Movie?</h2>
+      <p>This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button onclick="closeDeleteModal()" class="btn-cancel">Cancel</button>
+        <button onclick="confirmDelete()" class="btn-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

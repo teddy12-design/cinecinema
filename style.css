@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+}
+
+.logo {
+  color: #ff3d3d;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ff3d3d;
+}
+
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop') center/cover;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: #ccc;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #ff3d3d;
+  color: white;
+  text-decoration: none;
+  border-radius: 40px;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-5px);
+}
+
+
+/* Sections */
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+.movies,
+.booking {
+  padding: 120px 8%;
+}
+
+
+/* Movies */
+.movie-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.movie-card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255,61,61,0.5);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.movie-content {
+  padding: 20px;
+}
+
+.movie-content h3 {
+  margin-bottom: 10px;
+}
+
+.movie-content p {
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.movie-content button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #ff3d3d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+/* Screen */
+.screen {
+  width: 100%;
+  height: 70px;
+  background: white;
+  margin: 30px 0;
+  border-radius: 10px;
+  transform: rotateX(-45deg);
+  box-shadow: 0 0 20px white;
+}
+
+
+/* Seats */
+.seat-container {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  margin: 40px 0;
+}
+
+.seat {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+.available {
+  background: #444;
+  cursor: pointer;
+}
+
+.selected {
+  background: #ff3d3d;
+}
+
+.occupied {
+  background: #888;
+  cursor: not-allowed;
+}
+
+.seat-info {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.seat-info div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seat-info .seat {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* Summary */
+.summary-card {
+  margin-top: 40px;
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.summary-card h3 {
+  margin-bottom: 20px;
+}
+
+.summary-card p {
+  margin-bottom: 10px;
+}
+
+.summary-card button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: none;
+  background: #ff3d3d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #1b1b1b;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.modal-content button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  background: #ff3d3d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .hero h2 {
+    font-size: 40px;
+  }
+
+  .seat-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .navbar {
+    padding: 20px;
+  }
+
+}

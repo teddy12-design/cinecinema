@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineSeat</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo">CineSeat</h1>
+
+    <nav>
+      <a href="#movies">Movies</a>
+      <a href="#booking">Booking</a>
+    </nav>
+  </header>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h2>Book Your Movie Experience</h2>
+      <p>Reserve seats for the latest blockbuster movies.</p>
+      <a href="#movies" class="hero-btn">Book Now</a>
+    </div>
+  </section>
+
+
+  <!-- Movies Section -->
+  <section class="movies" id="movies">
+    <h2 class="section-title">Now Showing</h2>
+
+    <div class="movie-container" id="movieContainer"></div>
+  </section>
+
+
+  <!-- Booking Section -->
+  <section class="booking" id="booking">
+
+    <h2 class="section-title">Select Your Seats</h2>
+
+    <div class="screen"></div>
+
+    <div class="seat-info">
+      <div>
+        <span class="seat available"></span>
+        <small>Available</small>
+      </div>
+
+      <div>
+        <span class="seat selected"></span>
+        <small>Selected</small>
+      </div>
+
+      <div>
+        <span class="seat occupied"></span>
+        <small>Occupied</small>
+      </div>
+    </div>
+
+
+    <div class="seat-container" id="seatContainer"></div>
+
+
+    <!-- Summary -->
+    <div class="summary-card">
+      <h3>Booking Summary</h3>
+
+      <p>
+        Movie:
+        <span id="selectedMovie">None</span>
+      </p>
+
+      <p>
+        Seats:
+        <span id="seatNumbers">0</span>
+      </p>
+
+      <p>
+        Tickets:
+        <span id="ticketCount">0</span>
+      </p>
+
+      <p>
+        Total:
+        $<span id="total">0</span>
+      </p>
+
+      <button id="confirmBtn">Confirm Booking</button>
+    </div>
+
+  </section>
+
+
+  <!-- Success Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2>Booking Confirmed</h2>
+      <p>Your movie ticket has been reserved.</p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

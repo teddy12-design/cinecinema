@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - CineSeat</title>
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="logo">CineSeat</h1>
+
+    <nav class="nav-links">
+      <a href="/home" class="active">Home</a>
+      <a href="#" onclick="showMyBookings()">My Bookings</a>
+      <a href="#" onclick="showProfile()">Profile</a>
+    </nav>
+
+    <div class="user-menu">
+      <span id="userName">User</span>
+      <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Book Your Movie Experience</h2>
+      <p>Reserve seats for the latest blockbuster movies</p>
+      <a href="#movies" class="hero-btn">Browse Movies</a>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterMovies('all')">All Movies</button>
+        <button class="filter-btn" onclick="filterMovies('now-showing')">Now Showing</button>
+        <button class="filter-btn" onclick="filterMovies('coming-soon')">Coming Soon</button>
+      </div>
+
+      <div class="genre-filters">
+        <select id="genreFilter" onchange="filterByGenre()">
+          <option value="">All Genres</option>
+          <option value="Action">Action</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Horror">Horror</option>
+          <option value="Adventure">Adventure</option>
+          <option value="Romance">Romance</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movies Section -->
+  <section class="movies" id="movies">
+    <div class="container">
+      <h2 class="section-title">Now Showing</h2>
+      <div class="movie-grid" id="movieGrid">
+        <!-- Movies will be loaded here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Movie Detail Modal -->
+  <div class="modal" id="movieModal">
+    <div class="modal-content movie-detail">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <div class="movie-detail-content" id="movieDetailContent">
+        <!-- Movie details will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal" id="bookingsModal">
+    <div class="modal-content bookings-content">
+      <button class="close-btn" onclick="closeBookingsModal()">&times;</button>
+      <h2>My Bookings</h2>
+      <div id="bookingsList">
+        <!-- Bookings will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
